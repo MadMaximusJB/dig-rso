@@ -1,0 +1,32 @@
+name = "dig-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# KV namespace for sessions
+kv_namespaces = [
+  { binding = "SESSIONS", id = "YOUR_KV_NAMESPACE_ID", preview_id = "YOUR_PREVIEW_KV_ID" }
+]
+
+# D1 database
+[[d1_databases]]
+binding = "DB"
+database_name = "dig-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Environment variables (use wrangler secret for sensitive values)
+[vars]
+FRONTEND_URL = "http://localhost:3000"
+DISCORD_CLIENT_ID = ""
+DISCORD_REDIRECT_URI = "http://localhost:8787/api/auth/callback"
+DISCORD_GUILD_ID = ""
+DISCORD_MEMBER_ROLE_ID = ""
+
+# Secrets (set with: wrangler secret put SECRET_NAME)
+# DISCORD_CLIENT_SECRET
+# DISCORD_BOT_TOKEN
+# JWT_SECRET
+# STRIPE_SECRET_KEY
+
+# CORS settings
+[env.production]
+vars = { FRONTEND_URL = "https://dig.ucf.edu" }

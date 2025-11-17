@@ -1,0 +1,19 @@
+name = "dig-stripe-webhook"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# D1 database
+[[d1_databases]]
+binding = "DB"
+database_name = "dig-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Environment variables
+[vars]
+DISCORD_BOT_TOKEN = ""
+DISCORD_GUILD_ID = ""
+DISCORD_MEMBER_ROLE_ID = ""
+
+# Secrets (set with: wrangler secret put SECRET_NAME)
+# STRIPE_WEBHOOK_SECRET
+# DISCORD_BOT_TOKEN (if not set above)
