@@ -1,0 +1,23 @@
+{
+  "name": "dig-rso",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Innovation Group @ UCF - Official Website",
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspaces",
+    "deploy": "npm run deploy --workspaces",
+    "db:migrate": "wrangler d1 execute dig-db --file=./database/migrations/0001_initial.sql",
+    "db:migrate:prod": "wrangler d1 execute dig-db --remote --file=./database/migrations/0001_initial.sql"
+  },
+  "workspaces": [
+    "frontend",
+    "workers/api",
+    "workers/stripe",
+    "workers/bot",
+    "shared"
+  ],
+  "keywords": ["dig", "ucf", "rso", "cloudflare"],
+  "author": "Digital Innovation Group @ UCF",
+  "license": "MIT"
+}

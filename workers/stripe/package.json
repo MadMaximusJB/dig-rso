@@ -1,0 +1,19 @@
+{
+  "name": "@dig/stripe-webhook",
+  "version": "1.0.0",
+  "description": "Stripe Webhook Handler for DIG RSO",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "dependencies": {
+    "@dig/shared": "*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20231218.0",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.22.1"
+  }
+}
